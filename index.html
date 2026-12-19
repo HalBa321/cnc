@@ -53,15 +53,15 @@ nav a{color:#15161a;text-decoration:none;white-space:nowrap;flex:none;font:600 1
 <section id="s-faska">
 <style>
 .kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.kinds button{padding:4px;border-color:var(--line);font-size:13px;line-height:1.15;font-weight:400}.kinds button[aria-pressed=true]{background:var(--y);color:#15161a;border-color:#15161a}.kinds svg{height:38px}
-.pts{display:grid;grid-template-columns:28px repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin-bottom:8px}.pts b{padding-bottom:11px}.zz{display:flex;gap:4px}.zz input{margin-top:3px;color:var(--ink)}.zz button{padding:0 9px;min-height:46px;border-color:var(--line);margin-top:3px}
+.pts{display:grid;grid-template-columns:24px minmax(0,88fr) minmax(0,140fr) minmax(0,52fr);gap:8px;align-items:end;margin-bottom:8px}.pts b{padding-bottom:11px}.zz{display:flex;gap:4px}.zz input{margin-top:3px;color:var(--ink)}.pts input{padding-inline:8px 4px}.zz button{padding:0 8px;min-height:46px;border-color:var(--line);margin-top:3px}
 .calc{color:var(--calc)!important;font-weight:700}#fsvg{margin-top:18px;background:var(--soft);border-radius:8px}.big{font:800 24px/1.35 "Sofia Sans Condensed",sans-serif;margin:0}.big span{display:block}
 </style>
 <h2>Фаска и конус</h2>
 <div class="two"><div>
 <div class="row seg" id="side"><button data-v="1">Наружная</button><button data-v="-1">Внутренняя</button></div>
 <div class="kinds" id="kinds"></div>
-<div class="pts"><b>P1</b><label>X (диаметр)<input id="c-X1" inputmode="decimal"></label><label>Z<span class="zz"><input id="c-Z1" inputmode="decimal"><button data-neg="c-Z1" aria-label="Сменить знак Z1">±</button></span></label><label>R скругл.<input id="c-R1" inputmode="decimal" placeholder="0"></label></div>
-<div class="pts"><b>P2</b><label>X (диаметр)<input id="c-X2" inputmode="decimal"></label><label>Z<span class="zz"><input id="c-Z2" inputmode="decimal"><button data-neg="c-Z2" aria-label="Сменить знак Z2">±</button></span></label><label>R скругл.<input id="c-R2" inputmode="decimal" placeholder="0"></label></div>
+<div class="pts"><b>P1</b><label>X (диаметр)<input id="c-X1" inputmode="decimal"></label><label>Z<span class="zz"><input id="c-Z1" inputmode="decimal"><button data-neg="c-Z1" aria-label="Сменить знак Z1">±</button></span></label><label>R<input id="c-R1" aria-label="R скругления P1" inputmode="decimal" placeholder="0"></label></div>
+<div class="pts"><b>P2</b><label>X (диаметр)<input id="c-X2" inputmode="decimal"></label><label>Z<span class="zz"><input id="c-Z2" inputmode="decimal"><button data-neg="c-Z2" aria-label="Сменить знак Z2">±</button></span></label><label>R<input id="c-R2" aria-label="R скругления P2" inputmode="decimal" placeholder="0"></label></div>
 <div class="f" style="grid-template-columns:repeat(3,minmax(0,1fr))"><label>I, по радиусу<input id="c-I" inputmode="decimal"></label><label>K, по оси Z<input id="c-K" inputmode="decimal"></label><label>Угол к оси, °<input id="c-T" inputmode="decimal"></label>
 <label>Радиус пластины<input id="c-r" inputmode="decimal" value="0.8"></label><label>Подача F<input id="c-F" inputmode="decimal" placeholder="не писать"></label><label>Ход<select id="c-rev"><option value="0">P1 → P2</option><option value="1">P2 → P1</option></select></label></div>
 <p class="mut">Введите любые четыре независимых размера, остальные посчитаются сами (они <span class="calc">синие</span>).</p>
@@ -79,9 +79,9 @@ nav a{color:#15161a;text-decoration:none;white-space:nowrap;flex:none;font:600 1
 <div class="sub" data-sub="sfera" role="group" aria-label="Подразделы"><button data-p="a">Размеры</button><button data-p="b">1 сторона</button><button data-p="c">2 сторона</button></div></div>
 <p class="warn" id="sf-e" role="status" hidden></p>
 <div class="pane" data-pane="a"><div class="two"><div>
-<div class="f"><label>Чистовая пластина<select id="sf-i"><option value="35">V, 35°</option><option value="55">D или K, 55°</option><option value="60">T, 60°</option><option value="80">C или W, 80°</option></select></label><label>Угол резца в плане, °<input id="sf-k" inputmode="decimal" value="93"></label></div>
+<div class="f"><label>Чистовая пластина<select id="sf-i"><option value="35">V, 35°</option><option value="55">D или K, 55°</option><option value="60">T, 60°</option><option value="80">C или W, 80°</option></select></label><label>Отрезной резец, мм<input id="sf-b" inputmode="decimal" value="3"></label></div>
 <p class="big" id="sf-x"></p>
-<details><summary>Запасы и режимы</summary><div class="f"><label>Запас на торец 2-й стороны<input id="sf-a" inputmode="decimal" value="1"></label><label>Отрезной резец, мм<input id="sf-b" inputmode="decimal" value="3"></label><label>R черновой пластины<select id="sf-q"><option>0.4</option><option selected>0.8</option><option>1.2</option></select></label><label>Съём на сторону, мм<input id="sf-p" inputmode="decimal" value="1.5"></label><label>Скорость, м/мин<input id="sf-v" inputmode="decimal" value="150"></label><label>Подача чистовая<input id="sf-f" inputmode="decimal" value="0.1"></label></div></details>
+<details><summary>Запасы и режимы</summary><div class="f"><label>Запас на торец 2-й стороны<input id="sf-a" inputmode="decimal" value="1"></label><label>R черновой пластины<select id="sf-q"><option>0.4</option><option selected>0.8</option><option>1.2</option></select></label><label>Съём на сторону, мм<input id="sf-p" inputmode="decimal" value="1.5"></label><label>Скорость, м/мин<input id="sf-v" inputmode="decimal" value="150"></label><label>Подача чистовая<input id="sf-f" inputmode="decimal" value="0.1"></label></div></details>
 <div class="scroll"><table id="sf-t"></table></div></div><div class="figs" id="sf-g"></div></div></div>
 <div class="pane" data-pane="b"><div class="hd"><h3>Первая сторона и отрезка</h3><button class="go" data-copy="sf-1">Копировать</button></div><pre id="sf-1"></pre><p class="mut" id="sf-n1"></p></div>
 <div class="pane" data-pane="c"><div class="hd"><h3>Вторая сторона</h3><button class="go" data-copy="sf-2">Копировать</button></div><pre id="sf-2"></pre><p class="mut" id="sf-n2"></p></div></section>
@@ -838,11 +838,11 @@ $('mt-D').addEventListener('input',()=>{if(!S.mc){const L=(S.th==='t'?TRP:MP)[nu
 for(const i of['mt-Z','mt-V','mt-S','mt-N','mt-X','x-fmt'])$(i).addEventListener('input',met);
 
 /* ---------- сфера на две стороны ---------- */
-/* угол t после экватора, дальше которого спинка пластины трёт сферу: 180 − угол в плане − угол пластины, минус 3° запаса */
-function sphere(){const D=num('sf-D'),B=num('sf-B'),r=+$('sf-r').value,r1=+$('sf-q').value,ka=num('sf-k'),e=num('sf-a'),b=num('sf-b'),ap=num('sf-p'),V=num('sf-v'),F=num('sf-f'),rad=Math.PI/180;
- if(!(D>=5&&D<=500))throw Error('Сфера: от 5 до 500 мм.');if(!(B>=D+.5))throw Error('Пруток должен быть больше сферы хотя бы на 0,5 мм.');if(!(ka>=90&&ka<=120))throw Error('Угол в плане: от 90 до 120°. Резец с углом меньше 90° не начнёт сферу от центра.');
+/* угол t после экватора, дальше которого спинка пластины трёт сферу: 180 − угол в плане − угол пластины, минус 3° запаса. Угол в плане по обычной державке: 93°, для C и W 95° */
+function sphere(){const D=num('sf-D'),B=num('sf-B'),r=+$('sf-r').value,r1=+$('sf-q').value,ep=+$('sf-i').value,ka=ep===80?95:93,e=num('sf-a'),b=num('sf-b'),ap=num('sf-p'),V=num('sf-v'),F=num('sf-f'),rad=Math.PI/180;
+ if(!(D>=5&&D<=500))throw Error('Сфера: от 5 до 500 мм.');if(!(B>=D+.5))throw Error('Пруток должен быть больше сферы хотя бы на 0,5 мм.');
  if(!(e>=.2&&e<=10&&b>=1&&b<=10&&ap>=.2&&ap<=6&&V>0&&F>0))throw Error('Проверьте запас на торец, ширину отрезного, съём, скорость и подачу.');if(Math.max(r,r1)>D/8)throw Error('Радиус пластины велик для такой сферы.');
- const R=D/2;let t=180-ka-$('sf-i').value-3;t=t<3?0:Math.min(t,75);const c=Math.cos(t*rad),n=Math.sin(t*rad),h=(R+r)*c-r,f2=Math.min(90,90-t+3),z2=-(D+e+b+.3+r),s2=Math.sin(f2*rad),c2=Math.cos(f2*rad);
+ const R=D/2;let t=180-ka-ep-3;t=t<3?0:Math.min(t,75);const c=Math.cos(t*rad),n=Math.sin(t*rad),h=(R+r)*c-r,f2=Math.min(90,90-t+3),z2=-(D+e+b+.3+r),s2=Math.sin(f2*rad),c2=Math.cos(f2*rad);
  /* вершина резца без коррекции: положение 3, центр радиуса смещён на r по X и Z */
  const tip=(q,k)=>k?[2*((R+q)*s2-q),-R+(R+q)*c2-q]:[2*((R+q)*c-q),-R-(R+q)*n-q];
  return{D,B,r,r1,e,b,ap,V,F,R,t,h,dn:2*h,f2,z2,z1:z2-.2,zs:-R-R*n,zs2:-R*(1-n),zc:-(D+e+b),tip,s2,c2,ze:-R-Math.sqrt(R*R-h*h)}}
@@ -869,14 +869,14 @@ function sphPic(o){const{D,R,t}=o,B=Math.min(o.B,1.4*D),rad=Math.PI/180,k=Math.m
 function sph(){press($('sf-c'),b=>+b.dataset.v===(S.sc===0?0:1));let o;try{o=sphere();$('sf-e').hidden=true}catch(e){$('sf-e').hidden=false;$('sf-e').textContent=e.message;for(const i of['sf-x','sf-t','sf-g','sf-1','sf-2','sf-n1','sf-n2'])$(i).textContent='';return}
  const C=S.sc!==0,[A,E,zj]=sphCode(o),q=v=>g(+v.toFixed(3)),xz=(x,z)=>`<span class="nb">X${q(x)}</span> <span class="nb">Z${q(z)}</span>`,{R,r,D}=o,T1=o.tip(r),T2=o.tip(r,1);
  $('sf-1').textContent=A.join('\n');$('sf-2').textContent=E.join('\n');
- $('sf-x').innerHTML=`<span>${o.t?`Резец пройдёт ${dg2(o.t)}° за экватор`:'За экватор резец не пройдёт: спинка трёт сразу'}</span><span>Проточка Ø${ru(o.dn,2)}</span><span>Отрезка Z${q(o.zc)} Длина ${dg2(D+o.e)}</span>`;
+ $('sf-x').innerHTML=`<span>${o.t?`Резец пройдёт ${dg2(o.t)}° за экватор`:'Резец дойдёт только до экватора. Лучше взять V или D'}</span><span>Проточка Ø${ru(o.dn,2)}</span><span>Отрезка Z${q(o.zc)} Длина ${dg2(D+o.e)}</span>`;
  $('sf-t').innerHTML=tbl(['Точка','С коррекцией','Без коррекции'],[['Радиус дуги',`R${q(R)}`,`R${q(R+r)}`],['Полюс',xz(0,0),xz(-2*r,0)],['Экватор',xz(D,-R),xz(D,-R-r)],...(o.t?[['Конец сферы, 1-я сторона',xz(o.dn,o.ze),xz(...T1)]]:[]),['Конец проточки',xz(o.t?o.dn:D,o.z2),xz(o.t?T1[0]:D,o.z2)],['Конец сферы, 2-я сторона',xz(D*o.s2,-R*(1-o.c2)),xz(...T2)]]);
  $('sf-g').innerHTML=sphPic(o);
  const n=C?`G42: в таблице коррекций у T02 поставьте R ${dg2(r)} и положение вершины 3.`:`Без коррекции: радиус ${dg2(r)} уже учтён в координатах. R и T в таблице программе не нужны, G42 не включайте. Поставите пластину с другим R, пересчитайте.`;
- $('sf-n1').textContent=`${n} ${o.t?`Угол ${dg2(o.t)}° взят с запасом 3°, сверьте его со своей державкой. `:''}Черновые проходы всегда без коррекции. Если на стойке нет G73, обратную сторону снимайте вручную по проходам.`;
- $('sf-n2').textContent=`${n} Зажимайте за готовую сферу в мягкие расточенные кулачки, кулачки не ближе Z${q(Math.floor(zj*10)/10-2)}. Вторая сторона заходит на готовую сферу на ${dg2(o.f2-90+o.t)}°. Чтобы не было ступеньки, выставьте биение и проверьте Ø по двум направлениям.`}
+ $('sf-n1').textContent=`${n} ${o.t?`Угол ${dg2(o.t)}° посчитан для обычного проходного резца под эту пластину, с запасом 3°. `:''}Черновые проходы всегда без коррекции. Если на стойке нет G73, обратную сторону снимайте вручную по проходам.`;
+ $('sf-n2').textContent=`${n} Зажимайте за готовую сферу в мягкие расточенные кулачки, кулачки не ближе Z${q(Math.floor(zj*10)/10-2)}. ${o.t?`Вторая сторона заходит на готовую сферу на ${dg2(o.f2-90+o.t)}°.`:'Стороны сходятся на экваторе, держать за сферу неудобно: с пластиной V или D остаток меньше.'} Чтобы не было ступеньки, выставьте биение и проверьте Ø по двум направлениям.`}
 $('sf-c').onclick=e=>{const b=e.target.closest('button');if(b){S.sc=+b.dataset.v;sph();save()}};
-for(const i of['sf-D','sf-B','sf-r','sf-i','sf-k','sf-a','sf-b','sf-q','sf-p','sf-v','sf-f','x-sys','x-fmt'])$(i).addEventListener('input',sph);
+for(const i of['sf-D','sf-B','sf-r','sf-i','sf-a','sf-b','sf-q','sf-p','sf-v','sf-f','x-sys','x-fmt'])$(i).addEventListener('input',sph);
 
 /* ---------- память и вкладки ---------- */
 const F=[...document.querySelectorAll('input:not([type=file]),select,textarea')],KEY='naladchik1',pack=()=>({S:{...S},last,f:Object.fromEntries(F.map(e=>[e.id,e.value]))});
