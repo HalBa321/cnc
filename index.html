@@ -54,10 +54,11 @@ nav a{color:#15161a;text-decoration:none;white-space:nowrap;flex:none;font:600 1
 <style>
 .kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.kinds button{padding:4px;border-color:var(--line);font-size:13px;line-height:1.15;font-weight:400}.kinds button[aria-pressed=true]{background:var(--y);color:#15161a;border-color:#15161a}.kinds svg{height:38px}
 .pts{display:grid;grid-template-columns:24px minmax(0,88fr) minmax(0,140fr) minmax(0,52fr);gap:8px;align-items:end;margin-bottom:8px}.pts b{padding-bottom:11px}.zz{display:flex;gap:4px}.zz input{margin-top:3px;color:var(--ink)}.pts input{padding-inline:8px 4px}.zz button{padding:0 8px;min-height:46px;border-color:var(--line);margin-top:3px}
-.calc{color:var(--calc)!important;font-weight:700}#fsvg{margin-top:18px;background:var(--soft);border-radius:8px}.big{font:800 24px/1.35 "Sofia Sans Condensed",sans-serif;margin:0}.big span{display:block}
+.calc{color:var(--calc)!important;font-weight:700}#h-svg{margin-top:18px;background:var(--soft);border-radius:8px}#fsvg{margin-top:18px;background:var(--soft);border-radius:8px}.big{font:800 24px/1.35 "Sofia Sans Condensed",sans-serif;margin:0}.big span{display:block}
 </style>
 <h2>Фаска и конус</h2>
-<div class="two"><div>
+<div class="sub" data-sub="faska" role="group" aria-label="Подразделы"><button data-p="a">Фаска, конус</button><button data-p="b">По 3 точкам</button></div>
+<div class="pane" data-pane="a"><div class="two"><div>
 <div class="row seg" id="side"><button data-v="1">Наружная</button><button data-v="-1">Внутренняя</button></div>
 <div class="kinds" id="kinds"></div>
 <div class="pts"><b>P1</b><label>X (диаметр)<input id="c-X1" inputmode="decimal"></label><label>Z<span class="zz"><input id="c-Z1" inputmode="decimal"><button data-neg="c-Z1" aria-label="Сменить знак Z1">±</button></span></label><label>R<input id="c-R1" aria-label="R скругления P1" inputmode="decimal" placeholder="0"></label></div>
@@ -71,7 +72,19 @@ nav a{color:#15161a;text-decoration:none;white-space:nowrap;flex:none;font:600 1
 <div id="c-out"><div class="hd"><h3>Точки в программу, G40</h3><button class="go" data-copy="c-g40">Копировать</button></div><p class="big" id="c-pts"></p><pre id="c-g40"></pre>
 <details><summary>С коррекцией <span id="c-g4"></span></summary><div><pre id="c-g41"></pre><p class="mut" id="c-tip"></p><button data-copy="c-g41">Копировать</button></div></details></div>
 <svg id="fsvg" viewBox="0 0 400 300" role="img" aria-label="Контур фаски и путь вершины резца"></svg>
-</div></div></section>
+</div></div></div>
+<div class="pane" data-pane="b"><div class="two"><div>
+<div class="row"><div class="row seg" id="h-side"><button data-v="1">Наружная</button><button data-v="-1">Внутренняя</button></div></div>
+<div class="row" style="margin:8px 0 12px"><div class="row seg" id="h-kind"><button data-v="l">Ломаная</button><button data-v="a">Дуга</button></div></div>
+<div class="pts"><b>P1</b><label>X (диаметр)<input id="h-X1" inputmode="decimal"></label><label>Z<span class="zz"><input id="h-Z1" inputmode="decimal"><button data-neg="h-Z1" aria-label="Сменить знак Z1">±</button></span></label><span></span></div>
+<div class="pts"><b>P2</b><label>X (диаметр)<input id="h-X2" inputmode="decimal"></label><label>Z<span class="zz"><input id="h-Z2" inputmode="decimal"><button data-neg="h-Z2" aria-label="Сменить знак Z2">±</button></span></label><label id="h-Rw">R<input id="h-R" aria-label="R скругления P2" inputmode="decimal" placeholder="0"></label></div>
+<div class="pts"><b>P3</b><label>X (диаметр)<input id="h-X3" inputmode="decimal"></label><label>Z<span class="zz"><input id="h-Z3" inputmode="decimal"><button data-neg="h-Z3" aria-label="Сменить знак Z3">±</button></span></label><span></span></div>
+<div class="f"><label>До P1<select id="h-a"><option value="1">Торец, X растёт</option><option value="h">Цилиндр</option><option value="-1">Торец, X падает</option><option value="">Ничего</option></select></label><label>После P3<select id="h-b"><option value="1">Торец, X растёт</option><option value="h" selected>Цилиндр</option><option value="-1">Торец, X падает</option><option value="">Ничего</option></select></label></div>
+<div class="f" style="grid-template-columns:repeat(3,minmax(0,1fr))"><label>R пластины<input id="h-r" inputmode="decimal" value="0.8"></label><label>Подача F<input id="h-F" inputmode="decimal" placeholder="не писать"></label><label>Ход<select id="h-rev"><option value="0">P1 → P3</option><option value="1">P3 → P1</option></select></label></div>
+<p class="mut">Точки берите с чертежа по порядку, справа налево. «До P1» и «После P3» нужны, чтобы радиус пластины правильно сошёлся с соседним участком.</p>
+</div><div><p class="warn" id="h-err" hidden></p><div id="h-out"><div class="hd"><h3>Точки в программу, G40</h3><button class="go" data-copy="h-g40">Копировать</button></div><p class="big" id="h-pts"></p><pre id="h-g40"></pre>
+<details><summary>С коррекцией <span id="h-g4"></span></summary><div><pre id="h-g41"></pre><p class="mut" id="h-tip"></p><button data-copy="h-g41">Копировать</button></div></details></div>
+<svg id="h-svg" viewBox="0 0 400 300" role="img" aria-label="Контур по трём точкам и путь вершины резца"></svg><div class="scroll"><table id="h-t"></table></div></div></div></div></section>
 
 <section id="s-sfera" hidden><style>.nb{white-space:nowrap}#sf-x{margin:12px 0}</style>
 <h2>Сфера на две стороны</h2>
@@ -160,7 +173,7 @@ nav a{color:#15161a;text-decoration:none;white-space:nowrap;flex:none;font:600 1
 
 <section id="s-fanuc" hidden>
 <h2>Fanuc 0i-TF</h2>
-<div class="sub" data-sub="fanuc" role="group" aria-label="Подразделы"><button data-p="a">Цикл</button><button data-p="b">Шпаргалка</button><button data-p="c">Настройки</button></div>
+<div class="sub" data-sub="fanuc" role="group" aria-label="Подразделы"><button data-p="a">Цикл</button><button data-p="b">Коды</button><button data-p="d">Станок</button><button data-p="c">Настройки</button></div>
 <div class="pane" data-pane="a"><div class="row seg" id="x-kind" style="margin-bottom:14px"></div>
 <div class="two"><div>
 <div class="f" data-x="71"><label>Где<select id="x71-in"><option value="0">Наружная</option><option value="1">Внутренняя</option></select></label><label>Заготовка Ø<input id="x71-D" inputmode="decimal" value="80"></label><label>Глубина на сторону<input id="x71-a" inputmode="decimal" value="2"></label><label>Припуск X, на Ø<input id="x71-u" inputmode="decimal" value="0.5"></label><label>Припуск Z<input id="x71-w" inputmode="decimal" value="0.1"></label><label>Подача черновая<input id="x71-f" inputmode="decimal" value="0.3"></label><label>Подача чистовая<input id="x71-e" inputmode="decimal" value="0.12"></label><label>V черн. / чист.<input id="x71-v" value="180 / 220"></label><label>Макс. обороты<input id="x71-s" inputmode="numeric" value="2000"></label><label style="grid-column:1/-1">Чистовой контур от оси к патрону, по точке в строке: X Z, в конце R или C по желанию<textarea id="x71-c" rows="6" spellcheck="false">0 0
@@ -173,7 +186,12 @@ nav a{color:#15161a;text-decoration:none;white-space:nowrap;flex:none;font:600 1
 <div class="f" data-x="74" hidden><label>Сверло Ø<input id="x74-D" inputmode="decimal" value="20"></label><label>Глубина Z<input id="x74-Z" inputmode="decimal" value="-60"></label><label>Клевок, мм<input id="x74-Q" inputmode="decimal" value="10"></label><label>Отскок, мм<input id="x74-R" inputmode="decimal" value="1"></label><label>V, м/мин<input id="x74-V" inputmode="decimal" value="25"></label><label>Подача<input id="x74-F" inputmode="decimal" value="0.15"></label></div>
 <div class="f" data-x="75" hidden><label>Ø заготовки<input id="x75-D" inputmode="decimal" value="50"></label><label>Ø дна канавки<input id="x75-d" inputmode="decimal" value="44"></label><label>Правый край Z<input id="x75-Z" inputmode="decimal" value="-20"></label><label>Ширина канавки<input id="x75-B" inputmode="decimal" value="8"></label><label>Ширина пластины<input id="x75-b" inputmode="decimal" value="3"></label><label>V, м/мин<input id="x75-V" inputmode="decimal" value="120"></label><label>Подача<input id="x75-F" inputmode="decimal" value="0.08"></label></div>
 </div><div><div class="hd"><h3>Программа</h3><button class="go" data-copy="x-code">Копировать</button></div><pre id="x-code"></pre><p class="mut" id="x-tip"></p></div></div>
-</div><div class="pane" data-pane="b"><div id="x-tabs"></div></div><div class="pane" data-pane="c"><div class="f" style="max-width:860px"><label>Система G-кодов<select id="x-sys"><option value="A">A: G50 S, G98/G99</option><option value="B">B: G92 S, G94/G95</option></select></label><label>Запись циклов G71–G76<select id="x-fmt"><option value="2">Две строки (0i-TF, 16, 18, 21)</option><option value="1">Одна строка (10T, 11T, 15T)</option></select></label><label>Число без точки, X50<select id="x-dpi"><option value="1">50 мм</option><option value="0">50 микрон</option></select></label></div>
+</div><div class="pane" data-pane="b"><div id="x-tabs"></div></div><div class="pane" data-pane="d">
+<p class="warn">Параметры станка меняет тот, кто за него отвечает. До правки снимите старое значение на телефон и сделайте копию параметров на флешку: неверное число может привести к удару. Порядок ниже общий для Fanuc 0i-F, у вашего станка он может отличаться. Инструкция завода главнее.</p>
+<div id="z-g"></div>
+<h3 style="margin-top:18px">Параметры</h3>
+<div class="f" style="max-width:420px"><label>Номер или слово<input id="z-q" type="search" autocomplete="off" placeholder="1815, люфт, G76"></label></div>
+<div id="z-l"></div><p class="mut">По руководству Fanuc B-64700EN для 0i-F Plus. «Осторожно»: меняет только сервис или ответственный наладчик. «Питание»: нужно выключить и включить стойку. Для X пределы и точки пишут в диаметре, если ось в диаметрах.</p></div><div class="pane" data-pane="c"><div class="f" style="max-width:860px"><label>Система G-кодов<select id="x-sys"><option value="A">A: G50 S, G98/G99</option><option value="B">B: G92 S, G94/G95</option></select></label><label>Запись циклов G71–G76<select id="x-fmt"><option value="2">Две строки (0i-TF, 16, 18, 21)</option><option value="1">Одна строка (10T, 11T, 15T)</option></select></label><label>Число без точки, X50<select id="x-dpi"><option value="1">50 мм</option><option value="0">50 микрон</option></select></label></div>
 <p class="warn">Размеры X, Z, U, W, R, F пишутся в мм с точкой. Исключение: P и Q в циклах G74, G75, G76. Там всегда целые микроны, даже если остальное в мм. Высота профиля 1,6 мм это P1600. Если написать P1.6, будет авария PS0007, а P2 стойка поймёт как 0,002 мм.</p>
 <p class="mut">Выбор действует на всю страницу: на циклы, резьбы труб и проверку программы. Проверить можно в параметре 3401: бит 0 (DPI) равен 1, если число без точки это мм; бит 6 (GSB) равен 0 в системе A и 1 в системе B. Программы здесь всегда пишутся с точкой, поэтому верны при любом DPI.</p>
 </div></section>
@@ -228,13 +246,13 @@ function solve(){const k=KIND[S.kind],v={},sg=k.d*S.side;let dir=sg;
 function offset(P,N,R,r,tz){/* центр вершины и воображаемая вершина в координатах (z, ρ) */
  const dot=(a,b)=>a[0]*b[0]+a[1]*b[1],X=(n1,c1,n2,c2)=>{const d=n1[0]*n2[1]-n1[1]*n2[0];return[(c1*n2[1]-c2*n1[1])/d,(n1[0]*c2-n2[0]*c1)/d]};
  const path=[],geo=[];
- for(const i of[0,1]){const a=N[i],b=N[i+1],cv=a[0]*b[1]-a[1]*b[0]>0,q=cv?-1:1,Ri=R[i];
-  if(!Ri){const c=X(a,dot(a,P[i])+r,b,dot(b,P[i])+r);path.push({p:c});geo.push({p:P[i]})}
+ for(const i of P.keys()){const a=N[i],b=N[i+1],cs=a[0]*b[1]-a[1]*b[0],cv=cs>0,q=cv?-1:1,Ri=Math.abs(cs)<1e-9?0:R[i];
+  if(!Ri){const c=Math.abs(cs)<1e-9?[P[i][0]+a[0]*r,P[i][1]+a[1]*r]:X(a,dot(a,P[i])+r,b,dot(b,P[i])+r);path.push({p:c});geo.push({p:P[i]})}
   else{const c=X(a,dot(a,P[i])+q*Ri,b,dot(b,P[i])+q*Ri),rr=cv?Ri+r:Ri-r,at=(n,m)=>[c[0]-q*n[0]*m,c[1]-q*n[1]*m];
    path.push({p:at(a,rr)},{p:at(b,rr),R:rr,cv});geo.push({p:at(a,Ri)},{p:at(b,Ri),R:Ri,cv})}}
  return{path:path.map(o=>({...o,p:[o.p[0]+r*tz,o.p[1]-r]})),cen:path.map(o=>o.p),geo}}
-function gcode(L,F,rev){let a=L;if(rev){a=[...L].reverse().map((o,i,m)=>({p:o.p,R:i?m[i-1].R:0,cv:i?m[i-1].cv:0}))}
- return a.map((o,i)=>{const x=`X${g(2*S.side*o.p[1])} Z${g(o.p[0])}`;let c='G1';if(o.R)c=((o.cv?1:0)^(S.side<0?1:0)^(rev?1:0))?'G3':'G2';return`${c} ${x}${o.R?' R'+g(o.R):''}${i===0&&F?' F'+g(F):''}`})}
+function gcode(L,F,rev,sd=S.side){let a=L;if(rev){a=[...L].reverse().map((o,i,m)=>({p:o.p,R:i?m[i-1].R:0,cv:i?m[i-1].cv:0}))}
+ return a.map((o,i)=>{const x=`X${g(2*sd*o.p[1])} Z${g(o.p[0])}`;let c='G1';if(o.R)c=((o.cv?1:0)^(sd<0?1:0)^(rev?1:0))?'G3':'G2';return`${c} ${x}${o.R?' R'+g(o.R):''}${i===0&&F?' F'+g(F):''}`})}
 function chamfer(){const{v,used,dir}=solve(),k=KIND[S.kind];
  for(const n of['X1','Z1','X2','Z2','I','K','T']){const e=$('c-'+n),own=used.includes(n);e.classList.toggle('calc',!own);if(!own&&document.activeElement!==e)e.value=v[n]!=null?rnd(v[n]):''}
  const bad=m=>{$('c-err').hidden=!m;$('c-err').textContent=m||'';$('c-out').hidden=!!m;if(m)$('fsvg').innerHTML='';return m};
@@ -278,6 +296,51 @@ for(const i of['c-R1','c-R2','c-r','c-F','c-rev'])$(i).addEventListener('input',
 document.querySelectorAll('[data-neg]').forEach(b=>b.onclick=()=>{const e=$(b.dataset.neg),x=num(e.id);if(x){e.value=rnd(-x);e.dispatchEvent(new Event('input',{bubbles:true}))}});
 $('c-clear').onclick=()=>{S.order=[];for(const n of['X1','Z1','X2','Z2','I','K','T','R1','R2'])$('c-'+n).value='';chamfer();save()};
 $('c-demo').onclick=()=>{S.side=1;S.kind=0;preset();$('c-r').value='0.8';$('c-rev').value='0';chamUI();chamfer();save()};
+
+/* ---------- построение по трём точкам: ломаная или дуга ---------- */
+function three(){const sd=S.h3===-1?-1:1,arc=S.hk==='a',r=num('h-r')||0,X=[1,2,3].map(i=>num('h-X'+i)),Z=[1,2,3].map(i=>num('h-Z'+i)),R=arc?0:num('h-R')||0;
+ if([...X,...Z].some(v=>v==null))throw Error('Введите X и Z всех трёх точек.');if(X.some(x=>x<0))throw Error('Диаметр не может быть отрицательным.');if(r<0||R<0)throw Error('Радиус не может быть отрицательным.');
+ const P=X.map((x,i)=>[Z[i],sd*x/2]);for(const i of[0,1]){if(P[i+1][0]>P[i][0]+1e-9)throw Error(`P${i+2} должна быть левее P${i+1}: вводите точки справа налево.`);if(Math.hypot(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1])<1e-6)throw Error(`P${i+1} и P${i+2} совпадают.`)}
+ const D=[0,1].map(i=>{const a=P[i],b=P[i+1],l=Math.hypot(b[0]-a[0],b[1]-a[1]);return[(b[0]-a[0])/l,(b[1]-a[1])/l]}),nr=d=>[d[1],-d[0]],end=id=>{const v=$(id).value;return v==='h'?[0,1]:v?[sd*v,0]:null},cr=D[0][0]*D[1][1]-D[0][1]*D[1][0],A=end('h-a'),B=end('h-b');
+ let N,o,C,Q,cv,tn;
+ const tip=ns=>Math.max(...ns.map(n=>n[0]))>1e-9||Math.min(...ns.map(n=>n[0]))>-1e-9?-1:1;
+ if(!arc){N=[A||nr(D[0]),nr(D[0]),nr(D[1]),B||nr(D[1])];const tz=tip(N),c=N[1][0]*N[2][0]+N[1][1]*N[2][1],tl=R*Math.tan(Math.acos(Math.max(-1,Math.min(1,c)))/2),L=[0,1].map(i=>Math.hypot(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1]));
+  if(R&&cr<0&&R<r)throw Error(`Скругление R${rnd(R)} во внутреннем угле меньше радиуса пластины ${rnd(r)}: такой пластиной его не получить.`);if(tl>Math.min(...L)+1e-9)throw Error('Скругление не помещается: уменьшите R.');
+  o=offset(P,N,[0,R,0],r,tz);o.tz=tz;const c2=o.cen,k=c2.length-1,bad=(a,b,d)=>(b[0]-a[0])*d[0]+(b[1]-a[1])*d[1]<-1e-7;if(bad(c2[0],c2[1],D[0])||bad(c2[k-1],c2[k],D[1]))throw Error(`Пластина с радиусом ${rnd(r)} не помещается во внутренний угол: участок слишком короткий.`)}
+ else{const[a,b,c]=P,d=2*(a[0]*(b[1]-c[1])+b[0]*(c[1]-a[1])+c[0]*(a[1]-b[1]));if(Math.abs(cr)<1e-6)throw Error('Точки лежат на одной прямой, дуги нет. Выберите «Ломаная».');
+  const q=p=>p[0]*p[0]+p[1]*p[1];C=[(q(a)*(b[1]-c[1])+q(b)*(c[1]-a[1])+q(c)*(a[1]-b[1]))/d,(q(a)*(c[0]-b[0])+q(b)*(a[0]-c[0])+q(c)*(b[0]-a[0]))/d];Q=Math.hypot(a[0]-C[0],a[1]-C[1]);cv=cr>0;const s=cv?1:-1;
+  const sw=((Math.atan2(c[1]-C[1],c[0]-C[0])-Math.atan2(a[1]-C[1],a[0]-C[0]))*s/Math.PI*180+720)%360;if(sw>180+1e-6)throw Error('Дуга больше 180°: разбейте её на две.');if(!cv&&Q<=r)throw Error(`Радиус дуги ${rnd(Q)} меньше радиуса пластины ${rnd(r)}: такой пластиной её не получить.`);
+  const n=p=>[s*(p[0]-C[0])/Q,s*(p[1]-C[1])/Q],Ro=cv?Q+r:Q-r;N=[A||n(a),n(a),n(b),n(c),B||n(c)];const tz=tip(N);
+  /* стык дуги с соседней прямой: пересечение смещённых линий, ближайшее к точке */
+  const at=(p,m)=>{const w=n(p),e=[p[0]+w[0]*r,p[1]+w[1]*r];if(!m||!r)return e;const h=m[0]*(p[0]-C[0])+m[1]*(p[1]-C[1])+r,y=Ro*Ro-h*h;if(y<0)return e;const f=Math.sqrt(y),V=[1,-1].map(u=>[C[0]+m[0]*h-u*m[1]*f,C[1]+m[1]*h+u*m[0]*f]);return V.sort((g1,g2)=>Math.hypot(g1[0]-e[0],g1[1]-e[1])-Math.hypot(g2[0]-e[0],g2[1]-e[1]))[0]},c1=at(a,A),c3=at(c,B);
+  if(((Math.atan2(c3[1]-C[1],c3[0]-C[0])-Math.atan2(c1[1]-C[1],c1[0]-C[0]))*s/Math.PI*180+720)%360>180+1e-6)throw Error('Дуга вместе с радиусом пластины больше 180°: разбейте её на две.');
+  const T=p=>[p[0]+r*tz,p[1]-r];o={tz,cen:[c1,c3],path:[{p:T(c1)},{p:T(c3),R:Ro,cv}],geo:[{p:a},{p:c,R:Q,cv}]};tn=sw}
+ if(r&&gouge(P,o,r,A,B)>1e-3)throw Error(arc?`Пластина с радиусом ${rnd(r)} зарежет соседний участок. Проверьте «До P1» и «После P3» или возьмите пластину с меньшим радиусом.`:`Пластина с радиусом ${rnd(r)} не помещается в этот контур.`);
+ const down=N.map(n=>n[0]*-o.tz<0?Math.asin(Math.min(1,Math.abs(n[0])))*180/Math.PI:0);
+ return{sd,arc,r,P,N,o,C,Q,cv,sw:tn,D,A,B,down:Math.max(...down)}}
+/* самопроверка: насколько радиус пластины врезается в контур вместе с соседними участками */
+function gouge(P,o,r,A,B){const di=n=>[-n[1],n[0]],ex=(p,n,k)=>{const d=di(n);return[p[0]+d[0]*k,p[1]+d[1]*k]},cen=o.path.map((q,i)=>({...q,p:[q.p[0]-r*o.tz,q.p[1]+r]})),L=Math.max(6,3*r+1,Math.hypot(P.at(-1)[0]-P[0][0],P.at(-1)[1]-P[0][1])/2),
+ full=(a,m)=>[...(A?[{p:ex(a[0].p,A,-m)}]:[]),...a,...(B?[{p:ex(a.at(-1).p,B,m)}]:[])],ctr=(a,b,R,cv)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),h=Math.sqrt(Math.max(0,R*R-l*l/4)),s=cv?1:-1;return[(a[0]+b[0])/2-s*dy/l*h,(a[1]+b[1])/2+s*dx/l*h]},
+ seg=a=>a.slice(1).map((q,i)=>{const p=a[i].p;if(!q.R)return{a:p,b:q.p};const c=ctr(p,q.p,q.R,q.cv),s=q.cv?1:-1,a0=Math.atan2(p[1]-c[1],p[0]-c[0]);let w=(Math.atan2(q.p[1]-c[1],q.p[0]-c[0])-a0)*s;while(w<-1e-9)w+=2*Math.PI;return{a:p,b:q.p,R:q.R,c,s,a0,w}}),
+ at=(g,t)=>g.R?[g.c[0]+g.R*Math.cos(g.a0+g.s*g.w*t),g.c[1]+g.R*Math.sin(g.a0+g.s*g.w*t)]:[g.a[0]+(g.b[0]-g.a[0])*t,g.a[1]+(g.b[1]-g.a[1])*t],
+ ds=(p,g)=>{if(g.R){let w=(Math.atan2(p[1]-g.c[1],p[0]-g.c[0])-g.a0)*g.s;while(w<0)w+=2*Math.PI;if(w<=g.w)return Math.abs(Math.hypot(p[0]-g.c[0],p[1]-g.c[1])-g.R);return Math.min(Math.hypot(p[0]-g.a[0],p[1]-g.a[1]),Math.hypot(p[0]-g.b[0],p[1]-g.b[1]))}const dx=g.b[0]-g.a[0],dy=g.b[1]-g.a[1],l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((p[0]-g.a[0])*dx+(p[1]-g.a[1])*dy)/l)):0;return Math.hypot(p[0]-g.a[0]-t*dx,p[1]-g.a[1]-t*dy)},
+ K=seg(full(o.geo,L)),W=seg(full(cen,r+.5));let m=1e9;for(const w of W)for(let i=0;i<=80;i++){const p=at(w,i/80);for(const k of K)m=Math.min(m,ds(p,k))}return r-m}
+function threeUI(){press($('h-side'),b=>+b.dataset.v===(S.h3===-1?-1:1));press($('h-kind'),b=>b.dataset.v===(S.hk==='a'?'a':'l'));$('h-Rw').style.visibility=S.hk==='a'?'hidden':'';let t;
+ try{t=three();$('h-err').hidden=true;$('h-out').hidden=false}catch(e){$('h-err').hidden=false;$('h-err').textContent=e.message;$('h-out').hidden=true;$('h-svg').innerHTML='';$('h-t').innerHTML='';return}
+ const{sd,arc,r,P,N,o,C,Q}=t,rev=$('h-rev').value==='1',F=num('h-F'),comp=((sd>0)!==rev)?'G42':'G41',n=sd>0?(o.tz<0?3:4):(o.tz<0?2:1);
+ $('h-pts').innerHTML=o.path.map((q,i)=>`<span>${o.path.length===3?'P'+(i+1):arc?'P'+(i?3:1):'т.'+(i+1)}: X${rnd(2*sd*q.p[1])} Z${rnd(q.p[0])}${q.R?' R'+rnd(q.R):''}</span>`).join('');
+ $('h-g40').textContent=gcode(o.path,F,rev,sd).join('\n');$('h-g4').textContent=comp;$('h-g41').textContent=comp+' (vkl. na podvode)\n'+gcode(o.geo,F,rev,sd).join('\n')+'\nG40 (vykl. na otvode)';
+ $('h-tip').textContent=`В таблице коррекций задайте R${rnd(r)} и положение вершины T${n}.`+(t.down>.5?` Контур идёт вниз под ${ru(t.down,1)}°: спинка пластины не должна задевать.`:'');
+ const an=d=>ru(Math.atan2(Math.abs(d[1]),Math.abs(d[0]))*180/Math.PI,3)+'°';
+ $('h-t').innerHTML=tbl(['По чертежу',''],arc?[['Радиус дуги',ru(Q)],['Центр X',ru(2*sd*C[1])],['Центр Z',ru(C[0])],['Угол дуги',ru(t.sw,2)+'°']]:[['P1–P2, угол к оси',an(t.D[0])],['P2–P3, угол к оси',an(t.D[1])],['P1–P2, длина',ru(Math.hypot(P[1][0]-P[0][0],P[1][1]-P[0][1]))],['P2–P3, длина',ru(Math.hypot(P[2][0]-P[1][0],P[2][1]-P[1][1]))]]);
+ /* чертёж */
+ const m=Math.max(P[0][0]-P[2][0],Math.max(...P.map(p=>p[1]))-Math.min(...P.map(p=>p[1])),r*2)*.3,di=n=>[-n[1],n[0]],ex=(p,d,q)=>[p[0]+d[0]*m*q,p[1]+d[1]*m*q],G=[...(t.A?[{p:ex(P[0],di(t.A),-1)}]:[]),...o.geo,...(t.B?[{p:ex(P[2],di(t.B),1)}]:[])],W=[...(t.A?[{p:ex(o.path[0].p,di(t.A),-1)}]:[]),...o.path,...(t.B?[{p:ex(o.path.at(-1).p,di(t.B),1)}]:[])];
+ const c0=o.cen[0],al=[...G,...W].map(a=>a.p).concat([[c0[0]+r,c0[1]+r*2.4]],arc?[P[1]]:[]),zs=al.map(a=>a[0]),rs=al.map(a=>a[1]),z0=Math.min(...zs),z1=Math.max(...zs),r0=Math.min(...rs),r1=Math.max(...rs),k=Math.min(320/(z1-z0||1),190/(r1-r0||1)),fx=z=>200+(z-(z0+z1)/2)*k,fy=q=>150-sd*(q-(r0+r1)/2)*k,pt=a=>fx(a[0]).toFixed(1)+' '+fy(a[1]).toFixed(1);
+ const line=A=>A.map((a,i)=>i?a.R?`A${(a.R*k).toFixed(2)} ${(a.R*k).toFixed(2)} 0 0 ${(a.cv?0:1)^(sd<0?1:0)} ${pt(a.p)}`:'L'+pt(a.p):'M'+pt(a.p)).join(''),e=sd>0?320:-20,bd=line(G),rr=r*k,c=[fx(c0[0]),fy(c0[1])],w=o.tz<0?1:-1,up=-sd;
+ $('h-svg').innerHTML=`<path d="${bd}L${fx(G.at(-1).p[0])} ${e}L${fx(G[0].p[0])} ${e}Z" fill="var(--steel)"/><path d="${bd}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><path d="${line(W)}" fill="none" stroke="var(--hot)" stroke-width="2" stroke-dasharray="7 4"/>`+(r?`<path d="M${c[0]-w*rr} ${c[1]}v${up*55}M${c[0]+w*rr*.6} ${c[1]-up*rr*.8}l${w*48} ${up*36}" stroke="var(--calc)" stroke-width="2" fill="none"/><circle cx="${c[0]}" cy="${c[1]}" r="${rr}" fill="var(--y)" stroke="var(--calc)" stroke-width="2"/>`:'')+P.map((p,i)=>`<circle cx="${fx(p[0])}" cy="${fy(p[1])}" r="4" fill="var(--ink)"/><text x="${fx(p[0])}" y="${fy(p[1])+sd*22+(sd<0?6:0)}" text-anchor="middle" font-weight="700" font-size="17">P${i+1}</text>`).join('')+`<text x="12" y="${sd>0?24:288}" font-size="14" fill="var(--mut)">Пунктир: что пишем в программе</text>`}
+function threeSet(){const s=S.h3===-1,a=S.hk==='a';[[s?70:60,0],[s?(a?65.5:64):(a?64.5:66),a?-2:-10],[s?60:70,a?-5:-12]].forEach((q,i)=>{$('h-X'+(i+1)).value=q[0];$('h-Z'+(i+1)).value=q[1]});$('h-a').value=s?'-1':'1';$('h-b').value='h';$('h-R').value=''}
+for(const i of['h-X1','h-X2','h-X3','h-Z1','h-Z2','h-Z3','h-R','h-a','h-b','h-r','h-F','h-rev'])$(i).addEventListener('input',threeUI);
+$('h-side').onclick=e=>{const b=e.target.closest('button');if(b){S.h3=+b.dataset.v;threeSet();threeUI();save()}};$('h-kind').onclick=e=>{const b=e.target.closest('button');if(b){S.hk=b.dataset.v;threeSet();threeUI();save()}};
 
 /* ---------- инструмент ---------- */
 const SH={A:['ромб (параллелограмм) 85°',85],B:['параллелограмм 82°',82],C:['ромб 80°',80],D:['ромб 55°',55],E:['ромб 75°',75],H:['шестигранник 120°',120],K:['параллелограмм 55°',55],L:['прямоугольник 90°',90],M:['ромб 86°',86],O:['восьмигранник 135°',135],P:['пятигранник 108°',108],R:['круглая',0],S:['квадрат 90°',90],T:['треугольник 60°',60],V:['ромб 35°',35],W:['ломаный треугольник 80°',80]},
@@ -878,6 +941,85 @@ function sph(){press($('sf-c'),b=>+b.dataset.v===(S.sc===0?0:1));let o;try{o=sph
 $('sf-c').onclick=e=>{const b=e.target.closest('button');if(b){S.sc=+b.dataset.v;sph();save()}};
 for(const i of['sf-D','sf-B','sf-r','sf-i','sf-a','sf-b','sf-q','sf-p','sf-v','sf-f','x-sys','x-fmt'])$(i).addEventListener('input',sph);
 
+/* ---------- станок: обнуление и параметры (B-64700EN, B-64303EN) ---------- */
+const ol=a=>`<ol style="padding-left:22px;margin:8px 0">${a.map(x=>`<li style="margin:6px 0">${x}</li>`).join('')}</ol>`,fold=(t,h)=>`<details><summary>${t}</summary><div>${h}</div></details>`;
+$('z-g').innerHTML=
+fold('Разрешить запись параметров',ol(['Режим MDI или нажат аварийный стоп.','OFS/SET → «Настройка» (SETTING) → «Запись параметров» (PARAMETER WRITE) = 1.','Появится авария SW0100. Это нормально, она только напоминает, что запись открыта.','SYSTEM → «Параметр», наберите номер, «Поиск №», введите значение, INPUT.','Верните запись в 0 и нажмите RESET. Если горит PW0000, выключите и включите стойку.']))+
+fold('Обнулить ось станка: DS0300, параметр 1815','<p>Нужно, только если ось потеряла ноль: горит DS0300, сняли двигатель или энкодер, села батарейка. Если аварии нет, ноль не трогайте. Сначала устраните причину: батарейку меняют при включённой стойке.</p>'+ol(['Уберите инструмент и деталь подальше. Откройте запись параметров.','Параметр 1815, строка нужной оси: бит APZ (#4) = 0. Бит APC (#5) не трогайте. Остальные оси не трогайте.','Выключите и включите питание. DS0300 останется гореть, так и должно быть.','Подведите ось на малой подаче точно к меткам нуля на станке. Если ось стояла на месте, сначала отведите её, чтобы двигатель сделал хотя бы один оборот.','В 1815 поставьте этой оси APZ = 1.','Закройте запись параметров, выключите и включите питание. DS0300 должна пропасть.','Проверьте машинные координаты: в нуле они должны совпасть с параметром 1240. Затем на малой подаче проверьте оба конца хода.'])+'<p><b>Если у станка есть кулачки нуля.</b> После шага 3 вместо меток сделайте обычный выход в ноль, режим REF. Стойка сама поставит APZ = 1, останется нажать RESET.</p><p><b>После обнуления.</b> Ноль почти никогда не встаёт точно на старое место. Проверьте привязки инструмента: проточите пробный диаметр и торец и сравните с размером. До этого программы в автомате не запускайте.</p><p><b>Револьвер, ось C, противошпиндель.</b> У них свой порядок, только по инструкции станка. Наклонная или вертикальная ось может просесть при снятом питании: следите за тормозом.</p>')+
+fold('Ось не обнуляется или не едет',tbl(['Авария','Что делать'],[['DS0300','Ось потеряла ноль, порядок выше'],['DS0306','Батарейка энкодера села до нуля: заменить при включённой стойке, потом обнулить ось'],['DS0307, DS0308','Батарейка садится: заменить при включённой стойке, пока ноль не потерян'],['DS0309','Ноль не записался: двигатель не сделал оборот. Отведите ось, выключите и включите питание, повторите'],['PS0090','Выход в ноль начат слишком близко или слишком медленно: отведите ось дальше и повторите'],['PS0224','Команда движения до выхода в ноль: сначала выведите оси в ноль'],['OT0500, OT0501','Ось дошла до программного предела + или −: отведите её вручную обратно и нажмите RESET'],['SW0100','Открыта запись параметров: верните 0 и нажмите RESET'],['PW0000','Изменён параметр, который требует выключить и включить стойку']].map(x=>[`<b>${x[0]}</b>`,x[1]])).replace(/^/,'<div class="scroll"><table>')+'</table></div>')+
+fold('Обнулить счётчик на экране, U и W','<p>Это относительные координаты. На программу и привязки они не влияют, удобны для замера перемещения.</p>'+ol(['POS → «Относит.» (REL).','Нажмите U или W на клавиатуре, буква на экране замигает.','Нажмите «Начало» (ORIGIN): координата станет 0.']))+
+fold('Ноль детали: привязка инструмента',ol(['Торец: подрежьте, отойдите только по X, шпиндель стоп.','OFS/SET → «Геометрия», строка инструмента, наберите Z0 и нажмите «Измер.» (MEASUR).','Диаметр: проточите, отойдите только по Z, замерьте.','В той же строке наберите X и размер, например X49.86, «Измер.».','Проверьте: MDI, вызов инструмента, подход на малой подаче к Z5.']))+
+fold('Копия параметров на флешку',ol(['Параметр 0020: 4 карта памяти, 17 флешка USB.','Режим EDIT. SYSTEM → «Параметр» → «(ОПЕР)» → «>» → «Вывод» (F OUTPUT) → «Все» → «Выполн».','Проверьте, что файл появился, и подпишите его номером станка и датой.']));
+/* номер, раздел, что это, пояснение, пометки: о осторожно, п питание */
+const PRM=`0000#2|Настройка|Единицы ввода|0 миллиметры, 1 дюймы|
+0020|Настройка|Канал ввода и вывода|4 карта памяти, 17 флешка USB, 0 и 1 порт RS-232|
+1815#4|Ноль и ход осей|APZ: ноль оси записан|0 ноль потерян, 1 записан. Порядок обнуления выше|оп
+1815#5|Ноль и ход осей|APC: абсолютный энкодер|1 стоит абсолютный энкодер. При обнулении не трогать|оп
+1240|Ноль и ход осей|Машинная координата нуля станка|Какое число показывает ось, стоя в нуле|оп
+1241|Ноль и ход осей|Вторая опорная точка, G30|Часто это точка смены инструмента. 1242 и 1243: третья и четвёртая|о
+1320|Ноль и ход осей|Программный предел хода, плюс|В машинных координатах. Дальше ось не пустит, авария OT0500|о
+1321|Ноль и ход осей|Программный предел хода, минус|В машинных координатах. Дальше ось не пустит, авария OT0501|о
+1850|Ноль и ход осей|Сдвиг нуля станка|Точная подстройка нуля без нового обнуления, в единицах датчика|оп
+1005#0|Ноль и ход осей|Движение до выхода в ноль|0 будет авария PS0224, 1 разрешено|о
+1005#1|Ноль и ход осей|Ноль без кулачков|1 ноль задают без конечников|о
+1006#3|Ноль и ход осей|Ось X в диаметрах|0 радиус, 1 диаметр|о
+1006#5|Ноль и ход осей|Направление выхода в ноль|0 в плюс, 1 в минус|о
+1300#6|Ноль и ход осей|Контроль пределов после включения|0 сразу, 1 только после выхода в ноль|о
+1410|Подачи и скорости|Подача холостого прогона|Dry run при 100% ручной коррекции|
+1420|Подачи и скорости|Быстрый ход G0 по осям|При 100% коррекции|о
+1421|Подачи и скорости|Быстрый ход в положении F0|Самая медленная ступень G0|
+1423|Подачи и скорости|Ручная подача JOG|При 100% коррекции|
+1424|Подачи и скорости|Ручной быстрый ход|Если 0, берётся из 1420|о
+1425|Подачи и скорости|Медленная подача выхода в ноль|После срабатывания кулачка|о
+1430|Подачи и скорости|Наибольшая рабочая подача|Выше стойка не даст|о
+1401#6|Подачи и скорости|Холостой прогон на G0|1 действует и на быстрый ход|
+3772|Подачи и скорости|Наибольшие обороты шпинделя|0 без ограничения. Предел патрона задавайте в программе G50 S|о
+1851|Люфт и привод|Компенсация люфта|В единицах датчика. Ставят по замеру индикатором|о
+1852|Люфт и привод|Компенсация люфта на G0|Работает, если 1800#4 = 1|о
+1825|Люфт и привод|Усиление контура положения|У осей, которые работают вместе, одинаковое. Не подбирать на глаз|о
+1826|Люфт и привод|Ширина зоны «в позиции»|Насколько точно ось должна встать перед следующим кадром|о
+1828|Люфт и привод|Допустимая ошибка в движении|Превышение даёт SV0411: ищите заклинивание, не увеличивайте число|о
+1829|Люфт и привод|Допустимая ошибка на месте|Превышение даёт SV0410: ищите причину, не увеличивайте число|о
+3105#0|Экран|Показ фактической подачи|1 показывать|
+3105#2|Экран|Показ фактических оборотов|1 показывать|
+3108#6|Экран|Индикатор нагрузки шпинделя|1 показывать|
+3111#0|Экран|Экран настройки приводов|1 показывать|
+3111#1|Экран|Экран настройки шпинделя|1 показывать|
+3111#5|Экран|Монитор нагрузки осей|1 показывать|
+3106#4|Экран|История нажатий|1 показывать|
+3208#0|Экран|Блокировка клавиши SYSTEM|1 клавиша не работает|
+3202#0|Защита|Программы O8000–O8999|1 править нельзя|
+3202#4|Защита|Программы O9000–O9999|1 править нельзя. Там макросы завода, без нужды не открывать|о
+3290#0|Защита|Ввод износа инструмента|1 запретить|
+3290#1|Защита|Ввод геометрии инструмента|1 запретить|
+3290#2|Защита|Ввод макропеременных|1 запретить|
+3290#3|Защита|Ввод нуля детали G54–G59|1 запретить|
+5013|Защита|Наибольший износ|Больше ввести не даст. 0 без ограничения. Спасает от ошибки в запятой|
+5014|Защита|Наибольшая прибавка износа|За один ввод клавишей +ВВОД. 0 без ограничения|
+3401#0|Программа|Число без точки|0 микроны, 1 миллиметры. То же выберите в «Настройках»|о
+3401#6|Программа|Система G-кодов|0 система A, 1 система B|о
+3402#0|Программа|Что включено при старте|0 G0, 1 G1|о
+3402#4|Программа|Подача при старте|0 на оборот, 1 в минуту|о
+3404#1|Программа|Забытая точка|1 авария PS5073, если число без точки|
+6711|Программа|Счётчик деталей|Сколько сделано|
+6713|Программа|Сколько деталей нужно|При достижении выдаётся сигнал. 0 без ограничения|
+5130|Циклы|G76 и G92: длина сбега резьбы|В десятых долях шага: 10 это один шаг|
+5131|Циклы|Угол сбега резьбы|1–89°, 0 значит 45°|
+5132|Циклы|G71, G72: глубина прохода|На сторону. Меняется сама от U в первой строке G71|
+5133|Циклы|G71, G72: отскок|На сторону. Меняется от R в первой строке|
+5135|Циклы|G73: отвод по X|На сторону, U в первой строке|
+5136|Циклы|G73: отвод по Z|W в первой строке|
+5137|Циклы|G73: число проходов|R в первой строке|
+5139|Циклы|G74, G75: отскок|На сторону, R в первой строке|
+5140|Циклы|G76: наименьшая глубина|Q в первой строке|
+5141|Циклы|G76: припуск на чистовой|R в первой строке|
+5142|Циклы|G76: чистовых проходов|Первые две цифры P|
+5143|Циклы|G76: угол пластины|0, 29, 30, 55, 60 или 80. Последние две цифры P|`.split('\n').map(x=>x.split('|'));
+function prm(){const q=$('z-q').value.trim().toLowerCase().replace(/ё/g,'е').replace(/^[nр№p]\s*(?=\d)/,''),row=x=>[`<b style="white-space:nowrap">${x[0]}</b>`,`<b>${x[2]}</b><br>${x[3]}`+(x[4]?`<br><small style="color:var(--hot);font-weight:700">${[x[4].includes('о')?'Осторожно':'',x[4].includes('п')?'Питание':''].filter(Boolean).join(' · ')}</small>`:'')];
+ if(q){const L=PRM.filter(x=>x.join(' ').toLowerCase().replace(/ё/g,'е').includes(q));$('z-l').innerHTML=L.length?`<div class="scroll"><table>${tbl(['Номер','Что это'],L.map(row))}</table></div>`:'<p>Такого параметра в списке нет. Смотрите руководство к стойке.</p>';return}
+ $('z-l').innerHTML=[...new Set(PRM.map(x=>x[1]))].map(n=>sec(n,tbl(['Номер','Что это'],PRM.filter(x=>x[1]===n).map(row)))).join('')}
+$('z-q').addEventListener('input',prm);prm();
+
 /* ---------- память и вкладки ---------- */
 const F=[...document.querySelectorAll('input:not([type=file]),select,textarea')],KEY='naladchik1',pack=()=>({S:{...S},last,f:Object.fromEntries(F.map(e=>[e.id,e.value]))});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(pack()))}catch{}}
@@ -889,7 +1031,7 @@ function tab(){let h=location.hash.slice(1)||S.tab;if(!TABS.includes(h))h=TABS[0
 addEventListener('hashchange',tab);
 function start(d){if(!d||!d.f)try{d=JSON.parse(localStorage.getItem(KEY))}catch{}
  if(d&&d.f){Object.assign(S,d.S);last=d.last||'V';for(const e of F)if(typeof d.f[e.id]==='string'&&!(e.tagName==='SELECT'&&![...e.options].some(o=>o.value===d.f[e.id])))e.value=d.f[e.id]}else preset();
- chamUI();chamfer();tool();modes();tap();dop();corr();pipe();met();sph();fanuc();plot();subs();tab()}
+ chamUI();chamfer();if($('h-X1').value===''&&$('h-X2').value==='')threeSet();threeUI();tool();modes();tap();dop();corr();pipe();met();sph();fanuc();plot();subs();tab()}
 start();const hot=window.claude?.hot;if(hot){hot.snapshot?.(pack);hot.ready?.(d=>{if(d&&d.f)start(d)})}
 }
 </script></body></html>
